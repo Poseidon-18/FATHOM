@@ -1,0 +1,6 @@
+.venv/
+serviceAccountKey.json
+__pycache__/
+.env
+.DS_Store
+fathom_data.csv
