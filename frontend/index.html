@@ -1,0 +1,152 @@
+<!--been a while so taking it slow and writing comments.-->
+<!DOCTYPE html>
+<html lang = "en"
+<head>
+    <title>FATHOM</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--add css file ka link-->
+    <link rel="stylesheet" href="style.css">
+    <!--to reload the fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+</head>
+<body class="hero-page">
+ <header class="top">
+    <a class="logo" href="index.html">FATHOM</a>
+    <nav><a href="about.html">About</a></nav>
+  </header>
+  <main class="hero">
+    <!--ring like shape for the hero UI-->
+    <svg class="rings" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g>
+        <ellipse cx="640" cy="460" rx="120" ry="54"/>
+        <ellipse cx="640" cy="460" rx="230" ry="104"/>
+        <ellipse cx="640" cy="460" rx="340" ry="153"/>
+        <ellipse cx="640" cy="460" rx="450" ry="202"/>
+        <ellipse cx="640" cy="460" rx="560" ry="252"/>
+        <ellipse cx="640" cy="460" rx="670" ry="302"/>
+        <ellipse cx="640" cy="460" rx="780" ry="351"/>
+        <ellipse cx="640" cy="460" rx="890" ry="400"/>
+        <ellipse cx="640" cy="460" rx="1000" ry="450"/>
+      </g>
+    </svg>
+
+    <section class="copy">
+      <p class="kicker">FATHOM · LOW-COST SOLUTION</p>
+      <h1><span>Where did</span> <span>India&rsquo;s water</span> <span>storage go?</span></h1>
+      <p class="sub">A boat-mounted sonar logger, an open pipeline, and an honest error bar on every storage number.</p>
+      <div class="cta">
+        <a class="btn primary" href="console.html">Open live console</a>
+        <a class="btn ghost" href="report.html">See a survey report</a>
+      </div>
+    </section>
+    <svg class="map" viewBox="-120 0 590 450" role="img" aria-label="Dot map of India highlighting major reservoirs and lakes">
+      <defs>
+        <pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="4.5" cy="4.5" r="1.8" fill="#2C7F9A"/>
+        </pattern>
+        <clipPath id="c">
+          <polygon points="104,27 146,41 174,62 167,83 188,111 202,118 244,139 300,149 303,167 325,163 356,160 398,139 426,146 412,160 398,174 391,195 377,223 363,226 356,202 342,188 314,184 314,230 286,237 258,265 216,307 192,321 191,356 185,391 163,415 153,425 139,405 118,363 104,328 90,293 87,258 83,237 55,247 34,224 48,216 23,206 48,195 62,181 48,153 76,132 104,104 111,83 104,62 97,41"/>
+        </clipPath>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="sweep">
+        <rect x="0" y="0" width="450" height="450" fill="url(#d)" clip-path="url(#c)"/>
+        <polygon points="104,27 146,41 174,62 167,83 188,111 202,118 244,139 300,149 303,167 325,163 356,160 398,139 426,146 412,160 398,174 391,195 377,223 363,226 356,202 342,188 314,184 314,230 286,237 258,265 216,307 192,321 191,356 185,391 163,415 153,425 139,405 118,363 104,328 90,293 87,258 83,237 55,247 34,224 48,216 23,206 48,195 62,181 48,153 76,132 104,104 111,83 104,62 97,41"
+                 fill="none" stroke="#5ED0DC" stroke-opacity=".5"/>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Wular Lake, Jammu &amp; Kashmir">
+        <line x1="112" y1="57" x2="152" y2="51" class="lead"/>
+        <ellipse cx="112" cy="57" rx="11" ry="8" class="rip"/>
+        <ellipse cx="112" cy="57" rx="8" ry="6" class="core"/>
+        <g class="label">
+          <rect x="152" y="34" width="121" height="38" rx="8"/>
+          <text x="162" y="50" class="n">Wular Lake</text>
+          <text x="162" y="65" class="s">Jammu &amp; Kashmir</text>
+        </g>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Gobind Sagar, Himachal Pradesh">
+        <line x1="138" y1="98" x2="178" y2="94" class="lead"/>
+        <ellipse cx="138" cy="98" rx="9" ry="6" class="rip"/>
+        <ellipse cx="138" cy="98" rx="6" ry="4" class="core"/>
+        <g class="label">
+          <rect x="178" y="77" width="127" height="38" rx="8"/>
+          <text x="188" y="93" class="n">Gobind Sagar</text>
+          <text x="188" y="108" class="s">Himachal Pradesh</text>
+        </g>
+      </g>
+    <g class="wb pin" tabindex="0" role="img" aria-label="Matatila, 31.52% live storage lost, 56 yrs">
+        <line x1="166" y1="187" x2="206" y2="161" class="lead"/>
+        <ellipse cx="166" cy="187" rx="9" ry="6" class="rip"/>
+        <ellipse cx="166" cy="187" rx="6" ry="4" class="core"/>
+        <g class="label">
+            <rect x="206" y="144" width="110" height="38" rx="8"/>
+            <text x="216" y="160" class="n">Matatila</text>
+            <text x="216" y="175" class="s">Uttar Pradesh</text>
+</g>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Hirakud, Odisha">
+        <line x1="241" y1="237" x2="281" y2="233" class="lead"/>
+        <ellipse cx="241" cy="237" rx="10" ry="7" class="rip"/>
+        <ellipse cx="241" cy="237" rx="7" ry="5" class="core"/>
+        <g class="label">
+          <rect x="281" y="216" width="79" height="38" rx="8"/>
+          <text x="291" y="232" class="n">Hirakud</text>
+          <text x="291" y="247" class="s">Odisha</text>
+        </g>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Chilika, Odisha">
+        <line x1="262" y1="262" x2="302" y2="270" class="lead"/>
+        <ellipse cx="262" cy="262" rx="11" ry="8" class="rip"/>
+        <ellipse cx="262" cy="262" rx="8" ry="6" class="core"/>
+        <g class="label">
+          <rect x="302" y="253" width="79" height="38" rx="8"/>
+          <text x="312" y="269" class="n">Chilika</text>
+          <text x="312" y="284" class="s">Odisha</text>
+        </g>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Sardar Sarovar, Gujarat">
+        <line x1="100" y1="232" x2="60" y2="232" class="lead"/>
+        <ellipse cx="100" cy="232" rx="9" ry="6" class="rip"/>
+        <ellipse cx="100" cy="232" rx="6" ry="4" class="core"/>
+        <g class="label">
+          <rect x="-76" y="215" width="136" height="38" rx="8"/>
+          <text x="-66" y="231" class="n">Sardar Sarovar</text>
+          <text x="-66" y="246" class="s">Gujarat</text>
+        </g>
+      </g>
+
+      <g class="wb" tabindex="0" role="img" aria-label="Nagarjuna Sagar, Telangana / Andhra Pradesh">
+        <line x1="178" y1="306" x2="138" y2="316" class="lead"/>
+        <ellipse cx="178" cy="306" rx="9" ry="6" class="rip"/>
+        <ellipse cx="178" cy="306" rx="6" ry="4" class="core"/>
+        <g class="label">
+          <rect x="-55" y="299" width="193" height="38" rx="8"/>
+          <text x="-45" y="315" class="n">Nagarjuna Sagar</text>
+          <text x="-45" y="330" class="s">Telangana / Andhra Pradesh</text>
+        </g>
+      </g>
+
+      <g class="wb pin" tabindex="0" role="img" aria-label="Idukki, about 0.8% lost, 45 yrs">
+        <line x1="146" y1="400" x2="186" y2="406" class="lead"/>
+        <ellipse cx="146" cy="400" rx="8" ry="5" class="rip"/>
+        <ellipse cx="146" cy="400" rx="5" ry="4" class="core"/>
+        <g class="label">
+            <rect x="186" y="389" width="72" height="38" rx="8"/>
+            <text x="196" y="405" class="n">Idukki</text>
+            <text x="196" y="420" class="s">Kerala</text>
+        </g>
+      </g>
+    </svg>
+  </main>
+</body>
