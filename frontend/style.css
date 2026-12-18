@@ -46,3 +46,25 @@ h1 span{display:inline-block}
 .page h2{margin-top:36px;color:var(--aqua)}
 .page p,.page li{color:var(--soft);line-height:1.65;font-size:18px}
 .team{padding-left:32px}
+.console{max-width:1100px;margin:0 auto;padding:110px 24px 48px;display:grid;gap:24px}
+.depth-card{background:var(--panel);border:1px solid rgba(94,208,220,.3);border-radius:px;padding:40px}
+.label-sm{margin:0;font-size:25px;letter-spacing:.1em;color:var(--aqua)}
+.depth{margin:8px 0 0;font-size:clamp(72px,14vw,140px);font-weight:700;line-height:1}
+.unit{font-size:.25em;font-weight:400;color:var(--soft)}
+.depth-meta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:20px;color:var(--soft);font-size:18px}
+.depth-meta b{color:#fff}
+.badge{padding:8px 18px;border-radius:99px;font-weight:700;background:#26414F;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tile{background:var(--panel);border:1px solid rgba(94,208,220,.2);border-radius:16px;padding:20px}
+.big{margin:8px 0 0;font-size:34px;font-weight:700}
+.big.small{font-size:20px}
+.note{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.status{margin:0;color:var(--soft);font-size:15px}
+
+body[data-conf="high"] .badge{background:#DDF3E4;color:#0B6B3A}
+body[data-conf="medium"] .badge{background:#FFF0C7;color:#7A5200}
+body[data-conf="low"] .badge{background:#FFD9D3;color:#A3301F}
+body[data-conf="low"] .depth{opacity:.7}
+
+.stale .depth,.stale .tiles{opacity:.35}
+.stale .status{color:#FFB4A8}

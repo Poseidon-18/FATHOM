@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live console · FATHOM</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="console-page" data-conf="none">
+
+  <header class="top">
+    <a class="logo" href="index.html">FATHOM</a>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+
+  <main class="console">
+
+    <section class="depth-card">
+      <p class="label-sm">DEPTH</p>
+      <p class="depth"><span id="depth-value">--</span><span class="unit"> cm</span></p>
+      <div class="depth-meta">
+        <span>Ping spread <b id="spread-value">--</b> cm</span>
+        <span>Good pings <b id="pings-value">--</b></span>
+        <span id="confidence-badge" class="badge">NO DATA</span>
+      </div>
+    </section>
+
+    <section class="tiles">
+      <div class="tile"><p class="label-sm">BOAT TILT</p><p class="big"><span id="tilt-value">--</span>°</p></div>
+      <div class="tile"><p class="label-sm">WATER TEMP</p><p class="big"><span id="temp-value">--</span> °C</p></div>
+      <div class="tile"><p class="label-sm">GPS HDOP</p><p class="big" id="hdop-value">--</p><p class="note" id="hdop-note"></p></div>
+      <div class="tile"><p class="label-sm">LOCATION</p><p class="big small" id="location-value">--</p></div>
+    </section>
+
+    <p id="status" class="status" role="status">Waiting for logger…</p>
+
+  </main>
+
+  <script type="module">
+    import { listenToFathom } from "./firebaseData.js";
+
+    const $ = (id) => document.getElementById(id);
+    const STALE_AFTER_MS = 30000;   // reading older than this = stale
+    const BAD_HDOP = 5;             // above this, GPS is unreliable
+    let lastTime = null;
+
+    function render(d) {
+      $("depth-value").textContent = d.depth;
+      $("spread-value").textContent = d.ping_spread;
+      $("pings-value").textContent = d.good_pings + " of 10";
+      $("tilt-value").textContent = d.boat_tilt;
+      $("temp-value").textContent = d.water_temp;
+      $("hdop-value").textContent = d.gps_hdop;
+      $("location-value").textContent = d.latitude + ", " + d.longitude;
+
+      const conf = String(d.confidence).toLowerCase();
+      document.body.dataset.conf = conf;
+      $("confidence-badge").textContent = "CONFIDENCE " + d.confidence;
+
+      $("hdop-note").textContent =
+        d.gps_hdop > BAD_HDOP ? "poor GPS fix, location unreliable" : "lower is better";
+
+      lastTime = new Date(d.timestamp);
+      checkFresh();
+    }
+
+    function showEmpty() {
+      document.body.dataset.conf = "none";
+      $("status").textContent = "No readings yet. Start the logger.";
+    }
+
+    function checkFresh() {
+      if (!lastTime) return;
+      const age = Date.now() - lastTime.getTime();
+      const stale = age > STALE_AFTER_MS;
+      document.body.classList.toggle("stale", stale);
+      $("status").textContent = stale
+        ? "No reading for " + Math.round(age / 1000) + "s. Logger may be offline."
+        : "Live · last reading " + Math.round(age / 1000) + "s ago";
+    }
+
+    listenToFathom((data) => (data ? render(data) : showEmpty()));
+    setInterval(checkFresh, 2000);
+  </script>
+</body>
+</html>

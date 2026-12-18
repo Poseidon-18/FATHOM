@@ -480,7 +480,7 @@ void loop() {
   } else {
     Serial.println("Latitude    : " + latitude);
     Serial.println("Longitude   : " + longitude);
-    Serial.println("GPS HDOP    : " + String(hdop, 1) + " (lower is better)");
+    Serial.println("GPS HDOP    : " + String(hdop, 1));
   }
 
   // Upload at 5-second intervals. Local logging continues even if
