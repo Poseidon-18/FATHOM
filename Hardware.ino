@@ -28,13 +28,13 @@
 
 // Enter the name and password of your PHONE HOTSPOT.
 // ESP32 generally requires a 2.4 GHz hotspot.
-#define WIFI_SSID       "iPhone"
-#define WIFI_PASSWORD   "001001001"
+#define WIFI_SSID       "One Plus Nord CE5 z8b6"
+#define WIFI_PASSWORD   "Namitha532001"
 
 // Your FATHOM Realtime Database URL.
 // Do not add /sensor_data.json here.
 const char* FIREBASE_DATABASE_URL =
-  "https://fathom-b6262-default-rtdb.asia-southeast1.firebasedatabase.app";
+  https://fathom-b6262-default-rtdb.asia-southeast1.firebasedatabase.app;
 
 // Upload interval
 const unsigned long UPLOAD_INTERVAL_MS = 5000;
@@ -159,7 +159,7 @@ void connectWiFi() {
 
   Serial.println("Connecting to phone hotspot...");
   WiFi.mode(WIFI_STA);
-  WiFi.begin(iPhone, 001001001);
+  WiFi.begin(One Plus Nord CE5 z8b6,Namitha532001);
 
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED &&
